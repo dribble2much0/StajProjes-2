@@ -1,0 +1,155 @@
+<div class="main-content">
+  <div class="container-fluid">
+
+    <h3 class="text-center page-title">{{section | translate}} - {{'QualityControl' | translate}}</h3>
+
+    <!-- control information form -->
+    <div class="card" *ngIf="!isStarted">
+      <div class="card-body">
+        <form [formGroup]="controlForm" (ngSubmit)="startControl()">
+          <div class="row">
+
+            <div class="col-md-4" *ngFor="let field of selectFields">
+              <mat-form-field class="full-width">
+                <mat-label>{{field.label | translate}}</mat-label>
+                <input matInput type="text" [formControlName]="field.name" [matAutocomplete]="auto">
+                <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayLabel">
+                  <mat-option *ngFor="let item of filterList(field.list, controlForm.value[field.name])" [value]="item">
+                    {{item.label}}
+                  </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="controlForm.get(field.name).hasError('required')">{{'Required' | translate}}</mat-error>
+                <mat-error *ngIf="controlForm.get(field.name).hasError('notSelected')">{{'SelectFromList' | translate}}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-4">
+              <mat-form-field class="full-width">
+                <mat-label>{{'ModelName' | translate}}</mat-label>
+                <input matInput type="text" readonly [value]="controlForm.value.order?.modelName || ''">
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-4">
+              <mat-form-field class="full-width">
+                <mat-label>{{'FabricType' | translate}}</mat-label>
+                <input matInput type="text" readonly [value]="controlForm.value.order?.fabricType || ''">
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-4">
+              <mat-form-field class="full-width">
+                <mat-label>{{'TotalProductCount' | translate}}</mat-label>
+                <input matInput type="number" min="1" formControlName="totalProductCount">
+                <mat-error *ngIf="controlForm.get('totalProductCount').hasError('required')">{{'Required' | translate}}</mat-error>
+                <mat-error *ngIf="controlForm.get('totalProductCount').hasError('min') || controlForm.get('totalProductCount').hasError('pattern')">
+                  {{'InvalidNumber' | translate}}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-4">
+              <mat-form-field class="full-width">
+                <mat-label>{{'TarpaulinNumber' | translate}}</mat-label>
+                <input matInput type="text" maxlength="50" formControlName="tarpaulinNumber">
+                <mat-error>{{'Required' | translate}}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-4 shift">
+              <span>{{'Shift' | translate}}:</span>
+              <span>{{'Day' | translate}}</span>
+              <mat-slide-toggle formControlName="isNight"></mat-slide-toggle>
+              <span>{{'Night' | translate}}</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success pull-right" [disabled]="isSaving">{{'StartControl' | translate}}</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- control page -->
+    <div *ngIf="isStarted">
+      <div class="row">
+        <div class="col-md-3"><div class="info">{{'TotalProductCount' | translate}}: {{controlForm.value.totalProductCount}}</div></div>
+        <div class="col-md-3"><div class="info">{{'OrderNumber' | translate}}: {{controlForm.value.order.label}}</div></div>
+        <div class="col-md-3"><div class="info">{{'ControlledProductCount' | translate}}: {{controlledCount}}</div></div>
+        <div class="col-md-3"><div class="info">{{'DefectiveProductCount' | translate}}: {{defectCount}}</div></div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>{{'DefectName' | translate}}</th>
+                    <th>{{'Count' | translate}}</th>
+                    <th>{{'Percent' | translate}}</th>
+                    <th>{{'Delete' | translate}}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of selectedDefects">
+                    <td>{{item.name}}</td>
+                    <td>{{item.count}}</td>
+                    <td>{{(item.isDefect ? getPercent(item.count) : 0) | number:'1.0-2'}}%</td>
+                    <td>
+                      <button type="button" class="delete-button" [disabled]="isSaving" [swal]="deleteSwal" (confirm)="deleteDefect(item.defectDefinitionId)">
+                        <i title="{{'Delete' | translate}}" class="fas fa-trash-alt"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th>{{'TotalDefect' | translate}}</th>
+                    <th>{{defectCount}}</th>
+                    <th>{{getPercent(defectCount) | number:'1.0-2'}}%</th>
+                    <th></th>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body defect-buttons">
+              <button type="button" *ngFor="let item of defectDefinitions; let first = first" class="defect-button"
+                [class.first-button]="first" [class.defect]="item.isDefect" [style.background-color]="item.colorCode"
+                [disabled]="isSaving" (click)="addDefect(item)">
+                {{item.name}}
+              </button>
+              <p *ngIf="defectDefinitions.length == 0">{{'NoRecordsFound' | translate}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <mat-form-field class="full-width">
+            <mat-label>{{'SectionManagerEvaluation' | translate}}</mat-label>
+            <textarea matInput maxlength="250" rows="2" [(ngModel)]="evaluation"></textarea>
+            <mat-hint align="end">{{evaluation.length}}/250</mat-hint>
+          </mat-form-field>
+
+          <div class="finish-buttons">
+            <button type="button" class="btn btn-warning" [disabled]="isSaving" (click)="finishControl('CompletionControl')">{{'SendToCompletionControl' | translate}}</button>
+            <button type="button" class="btn btn-info" [disabled]="isSaving" (click)="finishControl('Repair')">{{'SendToRepair' | translate}}</button>
+            <button type="button" class="btn btn-success" [disabled]="isSaving" (click)="finishControl('Shipment')">{{'Ship' | translate}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<swal #deleteSwal title="{{'DeleteConfirm' | translate}}" icon="error" [showCancelButton]="true"
+  [confirmButtonText]="'Ok' | translate" [cancelButtonText]="'Cancel' | translate">
+</swal>

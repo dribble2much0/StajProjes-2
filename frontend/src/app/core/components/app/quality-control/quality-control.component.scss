@@ -1,0 +1,65 @@
+.full-width {
+  width: 100%;
+}
+
+.page-title {
+  margin-top: 0;
+}
+
+.shift {
+  padding-top: 20px;
+
+  span {
+    margin-right: 10px;
+  }
+
+  mat-slide-toggle {
+    margin-right: 10px;
+  }
+}
+
+.info {
+  background-color: #8f8f8f;
+  color: #fff;
+  padding: 12px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.delete-button {
+  border: none;
+  background: none;
+  color: #d9534e;
+  cursor: pointer;
+}
+
+.defect-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.defect-button {
+  min-height: 65px;
+  border: 4px solid #1fb866;
+  border-radius: 4px;
+  color: #000;
+  font-weight: bold;
+  text-transform: uppercase;
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.defect-button.defect {
+  border-color: #c8170d;
+}
+
+.first-button {
+  grid-column: 1 / 4;
+  min-height: 80px;
+}
+
+.finish-buttons {
+  text-align: right;
+  margin-top: 15px;
+}
