@@ -1,0 +1,9 @@
+is_global = true
+build_property.RefitInternalNamespace = Core
+build_property.RootNamespace = Core
+build_property.ProjectDir = C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 

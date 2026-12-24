@@ -1,0 +1,16 @@
+C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\bin\Debug\netstandard2.1\Core.deps.json
+C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\bin\Debug\netstandard2.1\Core.dll
+C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\bin\Debug\netstandard2.1\Core.pdb
+C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\obj\Debug\netstandard2.1\Core.csproj.AssemblyReference.cache
+C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\obj\Debug\netstandard2.1\Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\obj\Debug\netstandard2.1\Core.AssemblyInfoInputs.cache
+C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\obj\Debug\netstandard2.1\Core.AssemblyInfo.cs
+C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\obj\Debug\netstandard2.1\Core.csproj.CoreCompileInputs.cache
+C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\obj\Debug\netstandard2.1\Core.dll
+C:\Users\oguzh\OneDrive\Desktop\KaliteYikamaProjesi\backend\Core\obj\Debug\netstandard2.1\Core.pdb
+C:\Users\oguzh\AppData\Local\Temp\claude\s\832262552446\scratchpad\build\Core.deps.json
+C:\Users\oguzh\AppData\Local\Temp\claude\s\832262552446\scratchpad\build\Core.dll
+C:\Users\oguzh\AppData\Local\Temp\claude\s\832262552446\scratchpad\build\Core.pdb
+C:\Users\oguzh\AppData\Local\Temp\claude\s\832262552446\scratchpad\tests\Core.deps.json
+C:\Users\oguzh\AppData\Local\Temp\claude\s\832262552446\scratchpad\tests\Core.dll
+C:\Users\oguzh\AppData\Local\Temp\claude\s\832262552446\scratchpad\tests\Core.pdb
